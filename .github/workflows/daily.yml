@@ -1,0 +1,97 @@
+name: Publish daily neural project
+
+on:
+  schedule:
+    - cron: '30 3 * * *' # 09:00 at UTC+05:30
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-neural-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    env:
+      PYTHONUNBUFFERED: '1'
+      UV_PYTHON_DOWNLOADS: never
+    steps:
+      - name: Check out the current default branch
+        id: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Remember the source revision
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check whether today needs a project
+        id: plan
+        run: python -m neural_lab plan --github-output "$GITHUB_OUTPUT"
+      - name: Set up uv
+        if: steps.plan.outputs.status == 'ready'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          enable-cache: false
+      - name: Install locked CPU dependencies
+        if: steps.plan.outputs.status == 'ready'
+        run: uv sync --frozen
+      - name: Verify the publishing machinery
+        if: steps.plan.outputs.status == 'ready'
+        run: uv run --frozen python -m pytest -q
+      - name: Train and stage exactly one complete project
+        if: steps.plan.outputs.status == 'ready'
+        id: publish
+        run: uv run --frozen python -m neural_lab publish --github-output "$GITHUB_OUTPUT"
+      - name: Commit and push the verified project
+        if: steps.publish.outputs.status == 'published'
+        env:
+          EXPECTED_SHA: ${{ steps.source.outputs.sha }}
+          PROJECT_SLUG: ${{ steps.publish.outputs.slug }}
+          PUBLISH_DATE: ${{ steps.publish.outputs.date }}
+        run: |
+          remote_sha="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [ "$remote_sha" != "$EXPECTED_SHA" ]; then
+            echo "::error::main changed during training. Nothing was pushed. Rerun from the latest main."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- PROJECTS.md published.json "projects/${PUBLISH_DATE}-${PROJECT_SLUG}"
+          git diff --cached --check
+          git commit \
+            -m "publish: ${PUBLISH_DATE} ${PROJECT_SLUG}" \
+            -m "Automated publication from the curated backlog after CPU training, held-out evaluation, checkpoint verification, and standalone tests." \
+            -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" \
+            -m "Copilot-Session: 76deee67-f264-4203-8098-7c9cef8baeaa"
+          git push origin HEAD:main
+          echo "Published **${PROJECT_SLUG}** for **${PUBLISH_DATE} (UTC+05:30)**." >> "$GITHUB_STEP_SUMMARY"
+      - name: Report an already-published day
+        if: steps.plan.outputs.status == 'already_published'
+        run: echo "Today's project is already published. No files changed and no commit was made." >> "$GITHUB_STEP_SUMMARY"
+      - name: Open one replenishment issue when the backlog is exhausted
+        if: steps.plan.outputs.status == 'exhausted'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          existing="$(gh issue list --state all --search '"Daily neural backlog exhausted" in:title' --json number --jq 'length')"
+          if [ "$existing" -eq 0 ]; then
+            gh issue create \
+              --title "Daily neural backlog exhausted" \
+              --body "Every curated project has been published. Daily runs will remain no-ops until more distinct, tested recipes are added to catalog.json. Follow CONTRIBUTING.md, validate held-out results, and run the complete verification workflow. The publisher will not recycle projects or invent results."
+          fi
+          echo "Backlog exhausted. No duplicate project or empty commit was created." >> "$GITHUB_STEP_SUMMARY"

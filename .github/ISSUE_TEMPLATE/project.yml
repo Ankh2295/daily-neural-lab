@@ -1,0 +1,21 @@
+name: Suggest a neural mini-project
+description: Propose a small, distinct, testable CPU experiment for the backlog.
+labels: [enhancement]
+body:
+  - type: input
+    attributes:
+      label: Project idea
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Learning objective and baseline
+      description: Explain what the network learns, what makes this distinct, and a meaningful input-only or training-only baseline.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Data and evaluation
+      description: Prefer a seeded synthetic generator. Describe inputs, labels, held-out splits, data rights, CPU budget, and limitations.
+    validations:
+      required: true

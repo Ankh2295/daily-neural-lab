@@ -1,0 +1,13 @@
+.venv/
+.tooling/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.staging/
+validation-results/
+dist/
+*.pyc
+.env
+.env.*
+!.env.example

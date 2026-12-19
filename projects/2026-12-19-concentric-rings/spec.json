@@ -1,0 +1,15 @@
+{
+  "slug": "concentric-rings",
+  "title": "Three rings, one nonlinear classifier",
+  "summary": "Separate concentric radial bands without giving the model radius as a feature.",
+  "family": "mlp",
+  "task": "classification",
+  "input_shape": [
+    2
+  ],
+  "outputs": 3,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

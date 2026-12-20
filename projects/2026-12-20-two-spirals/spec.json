@@ -1,0 +1,15 @@
+{
+  "slug": "two-spirals",
+  "title": "Untangling two spirals",
+  "summary": "Learn intertwined spiral arms and examine the limits of a compact fully connected network.",
+  "family": "mlp",
+  "task": "classification",
+  "input_shape": [
+    2
+  ],
+  "outputs": 2,
+  "seed": 17,
+  "steps": 1000,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

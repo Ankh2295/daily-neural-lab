@@ -1,0 +1,15 @@
+{
+  "slug": "colour-contrast",
+  "title": "Learning a toy colour-contrast rule",
+  "summary": "Approximate a gamma-corrected luminance threshold from RGB values. This is not a WCAG conformance checker.",
+  "family": "mlp",
+  "task": "classification",
+  "input_shape": [
+    3
+  ],
+  "outputs": 2,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

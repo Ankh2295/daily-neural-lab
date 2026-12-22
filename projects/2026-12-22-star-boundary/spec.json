@@ -1,0 +1,15 @@
+{
+  "slug": "star-boundary",
+  "title": "Inside a five-point star",
+  "summary": "Learn a non-convex geometric decision boundary from Cartesian coordinates.",
+  "family": "mlp",
+  "task": "classification",
+  "input_shape": [
+    2
+  ],
+  "outputs": 2,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "boolean-circuits",
+  "title": "A small neural logic circuit",
+  "summary": "Recover a composed Boolean rule from six noisy inputs rather than memorizing an XOR truth table.",
+  "family": "mlp",
+  "task": "classification",
+  "input_shape": [
+    6
+  ],
+  "outputs": 2,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

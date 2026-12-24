@@ -1,0 +1,15 @@
+{
+  "slug": "sinc-interpolation",
+  "title": "A neural approximation of sinc",
+  "summary": "Approximate an oscillating function on a bounded interval and report held-out interpolation error.",
+  "family": "mlp",
+  "task": "regression",
+  "input_shape": [
+    1
+  ],
+  "outputs": 1,
+  "seed": 17,
+  "steps": 900,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

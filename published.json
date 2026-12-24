@@ -28,5 +28,10 @@
     "date": "2026-12-23",
     "slug": "boolean-circuits",
     "path": "projects/2026-12-23-boolean-circuits"
+  },
+  {
+    "date": "2026-12-24",
+    "slug": "sinc-interpolation",
+    "path": "projects/2026-12-24-sinc-interpolation"
   }
 ]

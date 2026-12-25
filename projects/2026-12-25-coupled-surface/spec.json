@@ -1,0 +1,15 @@
+{
+  "slug": "coupled-surface",
+  "title": "Learning a coupled sine surface",
+  "summary": "Approximate interactions between two continuous inputs on a bounded nonlinear surface.",
+  "family": "mlp",
+  "task": "regression",
+  "input_shape": [
+    2
+  ],
+  "outputs": 1,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

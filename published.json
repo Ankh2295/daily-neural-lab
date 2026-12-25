@@ -33,5 +33,10 @@
     "date": "2026-12-24",
     "slug": "sinc-interpolation",
     "path": "projects/2026-12-24-sinc-interpolation"
+  },
+  {
+    "date": "2026-12-25",
+    "slug": "coupled-surface",
+    "path": "projects/2026-12-25-coupled-surface"
   }
 ]

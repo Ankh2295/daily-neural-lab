@@ -38,5 +38,10 @@
     "date": "2026-12-25",
     "slug": "coupled-surface",
     "path": "projects/2026-12-25-coupled-surface"
+  },
+  {
+    "date": "2026-12-26",
+    "slug": "projectile-surrogate",
+    "path": "projects/2026-12-26-projectile-surrogate"
   }
 ]

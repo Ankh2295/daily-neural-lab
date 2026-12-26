@@ -1,0 +1,29 @@
+{
+  "metric": "mean_squared_error",
+  "higher_is_better": false,
+  "baseline_kind": "mean",
+  "validation": {
+    "model": 0.00020149799820501357,
+    "baseline": 0.05417616292834282,
+    "improvement": 0.9962806890094537
+  },
+  "test": {
+    "model": 0.00022401097521651536,
+    "baseline": 0.061664920300245285,
+    "improvement": 0.9963672867146214
+  },
+  "quality_passed": true,
+  "validation_improvement_threshold": 0.15,
+  "samples": {
+    "train": 768,
+    "validation": 192,
+    "test": 256
+  },
+  "seed": 17,
+  "steps": 600,
+  "parameters": 4417,
+  "training_seconds": 0.5196,
+  "torch_version": "2.16.0+cpu",
+  "device": "cpu",
+  "checkpoint_sha256": "082be58eccb1c0af6861662bd374a5aa2d3b2d2e59813216153161f8450ca1d9"
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "projectile-surrogate",
+  "title": "A tiny projectile-range surrogate",
+  "summary": "Learn a dimensionless idealized range equation. This educational approximation is not for physical targeting or safety-critical use.",
+  "family": "mlp",
+  "task": "regression",
+  "input_shape": [
+    2
+  ],
+  "outputs": 1,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

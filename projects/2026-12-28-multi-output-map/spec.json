@@ -1,0 +1,15 @@
+{
+  "slug": "multi-output-map",
+  "title": "One network, three related outputs",
+  "summary": "Learn a vector-valued polynomial and trigonometric map with a shared hidden representation.",
+  "family": "mlp",
+  "task": "regression",
+  "input_shape": [
+    3
+  ],
+  "outputs": 3,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

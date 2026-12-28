@@ -48,5 +48,10 @@
     "date": "2026-12-27",
     "slug": "pendulum-period",
     "path": "projects/2026-12-27-pendulum-period"
+  },
+  {
+    "date": "2026-12-28",
+    "slug": "multi-output-map",
+    "path": "projects/2026-12-28-multi-output-map"
   }
 ]

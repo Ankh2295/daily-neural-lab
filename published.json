@@ -53,5 +53,10 @@
     "date": "2026-12-28",
     "slug": "multi-output-map",
     "path": "projects/2026-12-28-multi-output-map"
+  },
+  {
+    "date": "2026-12-29",
+    "slug": "ellipse-distance",
+    "path": "projects/2026-12-29-ellipse-distance"
   }
 ]

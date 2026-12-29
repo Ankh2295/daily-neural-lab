@@ -1,0 +1,15 @@
+{
+  "slug": "ellipse-distance",
+  "title": "An implicit neural shape field",
+  "summary": "Approximate a normalized ellipse field from coordinates, introducing the idea behind neural implicit representations.",
+  "family": "mlp",
+  "task": "regression",
+  "input_shape": [
+    2
+  ],
+  "outputs": 1,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

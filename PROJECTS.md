@@ -1,6 +1,6 @@
 # Published neural projects
 
-**11 / 30 curated projects published.**
+**12 / 30 curated projects published.**
 
 Each folder includes independently runnable code, measured metrics, and a trained checkpoint.
 Publishing target: 09:00 UTC+05:30 daily; scheduled runs can be delayed by GitHub.
@@ -18,3 +18,4 @@ Publishing target: 09:00 UTC+05:30 daily; scheduled runs can be delayed by GitHu
 | 2026-12-26 | [A tiny projectile-range surrogate](projects/2026-12-26-projectile-surrogate/) | mlp | regression |
 | 2026-12-27 | [A neural pendulum-period approximation](projects/2026-12-27-pendulum-period/) | mlp | regression |
 | 2026-12-28 | [One network, three related outputs](projects/2026-12-28-multi-output-map/) | mlp | regression |
+| 2026-12-29 | [An implicit neural shape field](projects/2026-12-29-ellipse-distance/) | mlp | regression |

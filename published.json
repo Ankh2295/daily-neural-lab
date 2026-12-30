@@ -58,5 +58,10 @@
     "date": "2026-12-29",
     "slug": "ellipse-distance",
     "path": "projects/2026-12-29-ellipse-distance"
+  },
+  {
+    "date": "2026-12-30",
+    "slug": "shape-silhouettes",
+    "path": "projects/2026-12-30-shape-silhouettes"
   }
 ]

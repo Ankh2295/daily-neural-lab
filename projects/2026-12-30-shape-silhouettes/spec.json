@@ -1,0 +1,17 @@
+{
+  "slug": "shape-silhouettes",
+  "title": "A CNN for procedural silhouettes",
+  "summary": "Classify squares, circles, and diamonds with randomized position, size, and pixel noise.",
+  "family": "cnn",
+  "task": "classification",
+  "input_shape": [
+    1,
+    16,
+    16
+  ],
+  "outputs": 3,
+  "seed": 17,
+  "steps": 900,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

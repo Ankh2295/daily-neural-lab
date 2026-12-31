@@ -1,0 +1,17 @@
+{
+  "slug": "stripe-orientation",
+  "title": "Which way do the stripes run?",
+  "summary": "Classify horizontal, vertical, and diagonal textures with random phase and noise.",
+  "family": "cnn",
+  "task": "classification",
+  "input_shape": [
+    1,
+    16,
+    16
+  ],
+  "outputs": 3,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

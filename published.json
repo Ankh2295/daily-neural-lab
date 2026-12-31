@@ -63,5 +63,10 @@
     "date": "2026-12-30",
     "slug": "shape-silhouettes",
     "path": "projects/2026-12-30-shape-silhouettes"
+  },
+  {
+    "date": "2026-12-31",
+    "slug": "stripe-orientation",
+    "path": "projects/2026-12-31-stripe-orientation"
   }
 ]

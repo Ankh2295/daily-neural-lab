@@ -68,5 +68,10 @@
     "date": "2026-12-31",
     "slug": "stripe-orientation",
     "path": "projects/2026-12-31-stripe-orientation"
+  },
+  {
+    "date": "2027-01-01",
+    "slug": "shape-localization",
+    "path": "projects/2027-01-01-shape-localization"
   }
 ]

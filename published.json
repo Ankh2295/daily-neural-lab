@@ -73,5 +73,10 @@
     "date": "2027-01-01",
     "slug": "shape-localization",
     "path": "projects/2027-01-01-shape-localization"
+  },
+  {
+    "date": "2027-01-02",
+    "slug": "disk-radius",
+    "path": "projects/2027-01-02-disk-radius"
   }
 ]

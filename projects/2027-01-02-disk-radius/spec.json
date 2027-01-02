@@ -1,0 +1,17 @@
+{
+  "slug": "disk-radius",
+  "title": "Estimate a disk's radius from pixels",
+  "summary": "Recover a continuous geometric property while center position and image noise vary.",
+  "family": "cnn",
+  "task": "regression",
+  "input_shape": [
+    1,
+    16,
+    16
+  ],
+  "outputs": 1,
+  "seed": 17,
+  "steps": 600,
+  "baseline": "mean",
+  "learning_rate": 0.003
+}

@@ -1,6 +1,6 @@
 # Published neural projects
 
-**15 / 30 curated projects published.**
+**16 / 30 curated projects published.**
 
 Each folder includes independently runnable code, measured metrics, and a trained checkpoint.
 Publishing target: 09:00 UTC+05:30 daily; scheduled runs can be delayed by GitHub.
@@ -22,3 +22,4 @@ Publishing target: 09:00 UTC+05:30 daily; scheduled runs can be delayed by GitHu
 | 2026-12-30 | [A CNN for procedural silhouettes](projects/2026-12-30-shape-silhouettes/) | cnn | classification |
 | 2026-12-31 | [Which way do the stripes run?](projects/2026-12-31-stripe-orientation/) | cnn | classification |
 | 2027-01-01 | [Find the bright shape](projects/2027-01-01-shape-localization/) | cnn | regression |
+| 2027-01-02 | [Estimate a disk's radius from pixels](projects/2027-01-02-disk-radius/) | cnn | regression |
